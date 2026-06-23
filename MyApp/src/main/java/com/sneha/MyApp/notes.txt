@@ -1,0 +1,43 @@
+Spring Can create objects of different classes, but we do not want the object of each one of them.
+Whatever object are created they are created inside JVM, So first Spring container (IoC container), which itself is an obejct is created inside JVM
+
+------------------------------------------------
+|       JVM                                    |
+|                                              |
+|         -----------------------------------  |
+|         |                                  | |
+|         |           IoC                    | |
+|         |            Container             | |
+|         ------------------------------------ |
+________________________________________________
+
+Now, this container is created by the following stmt:
+SpringApplication.run(MyAppApplication.class, args);
+The above mentioned run() returns an object of ApplicationContext class
+ApplicationContext context=SpringApplication.run(MyAppApplication.class, args);
+In Dev class, it must be mentioned that it is a component using, @Component
+Here spring is injecting the Dependency, this is known as Dependency Injection.
+
+@Autowired --> for automatic dependency injection, allowing the Spring IoC container to find, resolve, and inject collaborating beans into your class automatically.
+@Primary --> to define a default bean when multiple beans of the same data type exist in the application context.
+@Qualifier --> to resolve ambiguity during dependency injection.
+
+Use of ApplicationContext: automatically link dependent objects. Instantiates all Beans at application startup.
+Autowired=connect=wiring
+component= we will get the object; autowired= we will connect that object
+
+for Field injection and setter injection, we have to write the @Autowired annotation. It is default for constructor.
+Field injection:
+@Autowired
+Laptop laptop;
+
+Setter injection:
+@Autowired
+public void setLaptop(Laptop laptop){...}
+
+Constructor injection:
+public Dev(Laptop laptop){
+this.laptop=laptop;
+}
+
+Dependency injection helps achieve loose coupling in Java.
